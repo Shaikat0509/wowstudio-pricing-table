@@ -1,0 +1,145 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wowstudio/pricing-plan",
+  "version": "1.2.2",
+  "title": "Pricing Plan",
+  "category": "wowstudio",
+  "icon": "tag",
+  "description": "One plan inside a Pricing Table.",
+  "parent": [
+    "wowstudio/pricing-table"
+  ],
+  "textdomain": "wowstudio-pricing-table",
+  "attributes": {
+    "name": {
+      "type": "string",
+      "default": "Plan"
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    },
+    "monthlyPrice": {
+      "type": "string",
+      "default": "29"
+    },
+    "yearlyPrice": {
+      "type": "string",
+      "default": ""
+    },
+    "monthlyNote": {
+      "type": "string",
+      "default": ""
+    },
+    "yearlyNote": {
+      "type": "string",
+      "default": ""
+    },
+    "features": {
+      "type": "array",
+      "default": [
+        {
+          "text": "Feature one",
+          "included": true
+        },
+        {
+          "text": "Feature two",
+          "included": true
+        },
+        {
+          "text": "Feature three",
+          "included": false
+        }
+      ]
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Get started"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "buttonNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "ribbonText": {
+      "type": "string",
+      "default": "Most popular"
+    },
+    "bgColor": {
+      "type": "string"
+    },
+    "borderColor": {
+      "type": "string"
+    },
+    "headingColor": {
+      "type": "string"
+    },
+    "textColor": {
+      "type": "string"
+    },
+    "iconColor": {
+      "type": "string"
+    },
+    "buttonBg": {
+      "type": "string"
+    },
+    "buttonColor": {
+      "type": "string"
+    },
+    "buttonHoverBg": {
+      "type": "string"
+    },
+    "buttonHoverColor": {
+      "type": "string"
+    },
+    "ribbonBg": {
+      "type": "string"
+    },
+    "ribbonColor": {
+      "type": "string"
+    },
+    "excludedColor": {
+      "type": "string",
+      "default": ""
+    },
+    "borderWidth": {
+      "type": "string",
+      "default": ""
+    },
+    "cardShadow": {
+      "type": "string",
+      "default": ""
+    },
+    "scale": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "usesContext": [
+    "wowstudio/previewPeriod",
+    "wowstudio/defaultPeriod",
+    "wowstudio/showToggle",
+    "wowstudio/currency",
+    "wowstudio/currencyPosition",
+    "wowstudio/monthlySuffix",
+    "wowstudio/yearlySuffix",
+    "wowstudio/animation",
+    "wowstudio/featureIcon",
+    "wowstudio/ribbonStyle"
+  ],
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "interactivity": true
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

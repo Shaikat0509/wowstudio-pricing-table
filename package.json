@@ -1,0 +1,29 @@
+{
+	"name": "wowstudio-pricing-table",
+	"version": "1.2.2",
+	"private": true,
+	"description": "Pricing table block with monthly/yearly toggle for the WordPress block editor.",
+	"scripts": {
+		"build": "wp-scripts build --experimental-modules --webpack-copy-php",
+		"start": "wp-scripts start --experimental-modules --webpack-copy-php",
+		"plugin-zip": "wp-scripts plugin-zip"
+	},
+	"license": "GPL-2.0-or-later",
+	"devDependencies": {
+		"@wordpress/icons": "^21.1.0",
+		"@wordpress/interactivity": "^8.3.0",
+		"@wordpress/scripts": "^37.3.0"
+	},
+	"files": [
+		"build",
+		"includes",
+		"wowstudio-pricing-table.php",
+		"README.md",
+		"LICENSE"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Shaikat0509/wowstudio-pricing-table.git"
+	},
+	"author": "Shariful Islam Shaikat (https://shariful.wowstudio.dev/)"
+}

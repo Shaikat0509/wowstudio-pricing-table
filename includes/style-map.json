@@ -1,0 +1,454 @@
+{
+	"table": [
+		{
+			"attr": "columns",
+			"type": "responsive",
+			"vars": "cols"
+		},
+		{
+			"attr": "gap",
+			"type": "responsive",
+			"vars": "gap"
+		},
+		{
+			"attr": "contentAlign",
+			"type": "responsiveSelect",
+			"vars": {
+				"align": {
+					"left": "left",
+					"center": "center",
+					"right": "right"
+				},
+				"justify": {
+					"left": "flex-start",
+					"center": "center",
+					"right": "flex-end"
+				}
+			}
+		},
+		{
+			"attr": "toggleAlign",
+			"type": "responsiveSelect",
+			"vars": {
+				"tgl-justify": {
+					"left": "flex-start",
+					"center": "center",
+					"right": "flex-end"
+				}
+			}
+		},
+		{
+			"attr": "toggleSpacing",
+			"type": "responsive",
+			"vars": "tgl-mb"
+		},
+		{
+			"attr": "toggleTypo",
+			"type": "typography",
+			"vars": "tgl"
+		},
+		{
+			"attr": "toggleColor",
+			"type": "color",
+			"vars": "tgl-color"
+		},
+		{
+			"attr": "toggleActiveColor",
+			"type": "color",
+			"vars": "tgl-active-color"
+		},
+		{
+			"attr": "trackColor",
+			"type": "color",
+			"vars": "track"
+		},
+		{
+			"attr": "trackActiveColor",
+			"type": "color",
+			"vars": "track-active"
+		},
+		{
+			"attr": "thumbColor",
+			"type": "color",
+			"vars": "thumb"
+		},
+		{
+			"attr": "segmentBg",
+			"type": "color",
+			"vars": "seg-bg"
+		},
+		{
+			"attr": "badgeTypo",
+			"type": "typography",
+			"vars": "badge"
+		},
+		{
+			"attr": "badgeBg",
+			"type": "color",
+			"vars": "badge-bg"
+		},
+		{
+			"attr": "badgeColor",
+			"type": "color",
+			"vars": "badge-color"
+		},
+		{
+			"attr": "cardBg",
+			"type": "color",
+			"vars": "card-bg"
+		},
+		{
+			"attr": "cardBorderColor",
+			"type": "color",
+			"vars": "card-border"
+		},
+		{
+			"attr": "cardBorderWidth",
+			"type": "value",
+			"vars": "card-bw"
+		},
+		{
+			"attr": "cardRadius",
+			"type": "value",
+			"vars": "card-radius"
+		},
+		{
+			"attr": "cardPadding",
+			"type": "box",
+			"vars": "card-pad"
+		},
+		{
+			"attr": "cardShadow",
+			"type": "select",
+			"vars": {
+				"card-shadow": {
+					"none": "none",
+					"soft": "0 1px 2px #0f172a0f, 0 8px 24px #0f172a0f",
+					"medium": "0 4px 10px #0f172a14, 0 18px 40px #0f172a1a",
+					"strong": "0 10px 24px #0f172a24, 0 30px 70px #0f172a29"
+				}
+			}
+		},
+		{
+			"attr": "nameTypo",
+			"type": "typography",
+			"vars": "name"
+		},
+		{
+			"attr": "nameColor",
+			"type": "color",
+			"vars": "name-color"
+		},
+		{
+			"attr": "descTypo",
+			"type": "typography",
+			"vars": "desc"
+		},
+		{
+			"attr": "descColor",
+			"type": "color",
+			"vars": "desc-color"
+		},
+		{
+			"attr": "priceTypo",
+			"type": "typography",
+			"vars": "price"
+		},
+		{
+			"attr": "priceColor",
+			"type": "color",
+			"vars": "price-color"
+		},
+		{
+			"attr": "currencySize",
+			"type": "value",
+			"vars": "cur-size"
+		},
+		{
+			"attr": "currencyColor",
+			"type": "color",
+			"vars": "cur-color"
+		},
+		{
+			"attr": "periodTypo",
+			"type": "typography",
+			"vars": "period"
+		},
+		{
+			"attr": "periodColor",
+			"type": "color",
+			"vars": "period-color"
+		},
+		{
+			"attr": "noteTypo",
+			"type": "typography",
+			"vars": "note"
+		},
+		{
+			"attr": "noteColor",
+			"type": "color",
+			"vars": "note-color"
+		},
+		{
+			"attr": "featureTypo",
+			"type": "typography",
+			"vars": "feat"
+		},
+		{
+			"attr": "featureColor",
+			"type": "color",
+			"vars": "feature-color"
+		},
+		{
+			"attr": "iconColor",
+			"type": "color",
+			"vars": "icon-color"
+		},
+		{
+			"attr": "excludedColor",
+			"type": "color",
+			"vars": "excluded-color"
+		},
+		{
+			"attr": "featureGap",
+			"type": "responsive",
+			"vars": "feat-gap"
+		},
+		{
+			"attr": "buttonTypo",
+			"type": "typography",
+			"vars": "btn"
+		},
+		{
+			"attr": "buttonBg",
+			"type": "color",
+			"vars": "btn-bg"
+		},
+		{
+			"attr": "buttonColor",
+			"type": "color",
+			"vars": "btn-color"
+		},
+		{
+			"attr": "buttonHoverBg",
+			"type": "color",
+			"vars": "btn-hover-bg"
+		},
+		{
+			"attr": "buttonHoverColor",
+			"type": "color",
+			"vars": "btn-hover-color"
+		},
+		{
+			"attr": "buttonBorderColor",
+			"type": "color",
+			"vars": "btn-border"
+		},
+		{
+			"attr": "buttonRadius",
+			"type": "value",
+			"vars": "btn-radius"
+		},
+		{
+			"attr": "buttonPadding",
+			"type": "box",
+			"vars": "btn-pad"
+		},
+		{
+			"attr": "ribbonTypo",
+			"type": "typography",
+			"vars": "ribbon"
+		},
+		{
+			"attr": "ribbonBg",
+			"type": "color",
+			"vars": "ribbon-bg"
+		},
+		{
+			"attr": "ribbonColor",
+			"type": "color",
+			"vars": "ribbon-color"
+		},
+		{
+			"attr": "featuredBg",
+			"type": "color",
+			"vars": "f-card-bg"
+		},
+		{
+			"attr": "featuredBorderColor",
+			"type": "color",
+			"vars": "f-card-border"
+		},
+		{
+			"attr": "featuredHeadingColor",
+			"type": "color",
+			"vars": [
+				"f-name-color",
+				"f-price-color",
+				"f-cur-color"
+			]
+		},
+		{
+			"attr": "featuredTextColor",
+			"type": "color",
+			"vars": [
+				"f-desc-color",
+				"f-feature-color",
+				"f-period-color",
+				"f-note-color"
+			]
+		},
+		{
+			"attr": "featuredIconColor",
+			"type": "color",
+			"vars": "f-icon-color"
+		},
+		{
+			"attr": "featuredButtonBg",
+			"type": "color",
+			"vars": "f-btn-bg"
+		},
+		{
+			"attr": "featuredButtonColor",
+			"type": "color",
+			"vars": "f-btn-color"
+		},
+		{
+			"attr": "featuredButtonHoverBg",
+			"type": "color",
+			"vars": "f-btn-hover-bg"
+		},
+		{
+			"attr": "featuredButtonHoverColor",
+			"type": "color",
+			"vars": "f-btn-hover-color"
+		},
+		{
+			"attr": "featuredScale",
+			"type": "value",
+			"vars": "f-scale"
+		},
+		{
+			"attr": "featuredBorderWidth",
+			"type": "value",
+			"vars": "f-card-bw"
+		},
+		{
+			"attr": "featuredRadius",
+			"type": "value",
+			"vars": "f-card-radius"
+		},
+		{
+			"attr": "featuredShadow",
+			"type": "select",
+			"vars": {
+				"f-card-shadow": {
+					"none": "none",
+					"soft": "0 1px 2px #0f172a0f, 0 8px 24px #0f172a0f",
+					"medium": "0 4px 10px #0f172a14, 0 18px 40px #0f172a1a",
+					"strong": "0 10px 24px #0f172a24, 0 30px 70px #0f172a29",
+					"glow": "0 0 0 4px #6366f138, 0 24px 60px #4f46e552"
+				}
+			}
+		},
+		{
+			"attr": "featuredExcludedColor",
+			"type": "color",
+			"vars": "f-excluded-color"
+		}
+	],
+	"plan": [
+		{
+			"attr": "bgColor",
+			"type": "color",
+			"vars": "p-card-bg"
+		},
+		{
+			"attr": "borderColor",
+			"type": "color",
+			"vars": "p-card-border"
+		},
+		{
+			"attr": "headingColor",
+			"type": "color",
+			"vars": [
+				"p-name-color",
+				"p-price-color",
+				"p-cur-color"
+			]
+		},
+		{
+			"attr": "textColor",
+			"type": "color",
+			"vars": [
+				"p-desc-color",
+				"p-feature-color",
+				"p-period-color",
+				"p-note-color"
+			]
+		},
+		{
+			"attr": "iconColor",
+			"type": "color",
+			"vars": "p-icon-color"
+		},
+		{
+			"attr": "buttonBg",
+			"type": "color",
+			"vars": "p-btn-bg"
+		},
+		{
+			"attr": "buttonColor",
+			"type": "color",
+			"vars": "p-btn-color"
+		},
+		{
+			"attr": "buttonHoverBg",
+			"type": "color",
+			"vars": "p-btn-hover-bg"
+		},
+		{
+			"attr": "buttonHoverColor",
+			"type": "color",
+			"vars": "p-btn-hover-color"
+		},
+		{
+			"attr": "ribbonBg",
+			"type": "color",
+			"vars": "p-ribbon-bg"
+		},
+		{
+			"attr": "ribbonColor",
+			"type": "color",
+			"vars": "p-ribbon-color"
+		},
+		{
+			"attr": "excludedColor",
+			"type": "color",
+			"vars": "p-excluded-color"
+		},
+		{
+			"attr": "borderWidth",
+			"type": "value",
+			"vars": "p-card-bw"
+		},
+		{
+			"attr": "cardShadow",
+			"type": "select",
+			"vars": {
+				"p-card-shadow": {
+					"none": "none",
+					"soft": "0 1px 2px #0f172a0f, 0 8px 24px #0f172a0f",
+					"medium": "0 4px 10px #0f172a14, 0 18px 40px #0f172a1a",
+					"strong": "0 10px 24px #0f172a24, 0 30px 70px #0f172a29",
+					"glow": "0 0 0 4px #6366f138, 0 24px 60px #4f46e552"
+				}
+			}
+		},
+		{
+			"attr": "scale",
+			"type": "value",
+			"vars": "p-scale"
+		}
+	]
+}

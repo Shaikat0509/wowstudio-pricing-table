@@ -1,0 +1,518 @@
+/**
+ * Pricing table styles (front end + editor canvas).
+ * Every value reads a --wpt-* custom property set from block settings, with a default fallback.
+ * Responsive values use -d / -t / -m suffixes; tablet falls back to desktop, mobile to tablet.
+ */
+
+$bp-tablet: 1024px;
+$bp-mobile: 767px;
+
+@mixin rv( $prop, $name, $default ) {
+	#{$prop}: var(--wpt-#{$name}-d, #{$default});
+
+	@media (max-width: $bp-tablet) {
+		#{$prop}: var(--wpt-#{$name}-t, var(--wpt-#{$name}-d, #{$default}));
+	}
+
+	@media (max-width: $bp-mobile) {
+		#{$prop}: var(--wpt-#{$name}-m, var(--wpt-#{$name}-t, var(--wpt-#{$name}-d, #{$default})));
+	}
+}
+
+@mixin typo( $p, $size, $weight, $line, $spacing: normal, $transform: none ) {
+	font-family: var(--wpt-#{$p}-ff, inherit);
+	font-weight: var(--wpt-#{$p}-fw, #{$weight});
+	font-style: var(--wpt-#{$p}-fst, normal);
+	text-transform: var(--wpt-#{$p}-tt, #{$transform});
+	@include rv(font-size, "#{$p}-fs", $size);
+	@include rv(line-height, "#{$p}-lh", $line);
+	@include rv(letter-spacing, "#{$p}-ls", $spacing);
+}
+
+.wpt-table {
+	box-sizing: border-box;
+	@include rv(--_align, "align", left);
+	@include rv(--_justify, "justify", flex-start);
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+}
+
+.wpt-sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------- Billing toggle ---------- */
+
+.wpt-toggle-wrap {
+	display: flex;
+	flex-wrap: wrap;
+	@include rv(justify-content, "tgl-justify", center);
+	@include rv(margin-bottom, "tgl-mb", 40px);
+}
+
+.wpt-toggle {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 12px 14px;
+}
+
+.wpt-toggle__label {
+	cursor: pointer;
+	user-select: none;
+	color: var(--wpt-tgl-color, #64748b);
+	transition: color 0.2s ease;
+	@include typo("tgl", 15px, 600, 1.4);
+
+	&.is-active {
+		color: var(--wpt-tgl-active-color, #0f172a);
+	}
+}
+
+.wpt-switch {
+	position: relative;
+	flex: 0 0 auto;
+	width: 52px;
+	height: 30px;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	border-radius: 999px;
+	cursor: pointer;
+	background: var(--wpt-track, #cbd5e1);
+	transition: background-color 0.25s ease;
+
+	&[aria-checked="true"] {
+		background: var(--wpt-track-active, #4f46e5);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wpt-track-active, #4f46e5);
+		outline-offset: 3px;
+	}
+}
+
+.wpt-switch__thumb {
+	position: absolute;
+	top: 4px;
+	left: 4px;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--wpt-thumb, #fff);
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+	transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.2, 1);
+
+	[aria-checked="true"] > & {
+		transform: translateX(22px);
+	}
+}
+
+.wpt-segmented {
+	display: inline-flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px;
+	padding: 4px;
+	border-radius: 999px;
+	background: var(--wpt-seg-bg, #f1f5f9);
+}
+
+.wpt-segment {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 10px 20px;
+	border: 0;
+	border-radius: 999px;
+	cursor: pointer;
+	background: transparent;
+	color: var(--wpt-tgl-color, #64748b);
+	transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+	@include typo("tgl", 15px, 600, 1.4);
+
+	&[aria-pressed="true"] {
+		background: var(--wpt-thumb, #fff);
+		color: var(--wpt-tgl-active-color, #0f172a);
+		box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wpt-track-active, #4f46e5);
+		outline-offset: 2px;
+	}
+}
+
+.wpt-badge {
+	display: inline-block;
+	padding: 4px 10px;
+	border-radius: 999px;
+	white-space: nowrap;
+	background: var(--wpt-badge-bg, #dcfce7);
+	color: var(--wpt-badge-color, #166534);
+	@include typo("badge", 12px, 700, 1.3);
+}
+
+/* ---------- Grid ---------- */
+
+.wpt-plans {
+	display: grid;
+	align-items: start;
+	padding-top: 14px;
+	grid-template-columns: repeat(var(--wpt-cols-d, 3), minmax(0, 1fr));
+	@include rv(gap, "gap", 24px);
+
+	@media (max-width: $bp-tablet) {
+		grid-template-columns: repeat(var(--wpt-cols-t, var(--wpt-cols-d, 2)), minmax(0, 1fr));
+	}
+
+	@media (max-width: $bp-mobile) {
+		grid-template-columns: repeat(var(--wpt-cols-m, 1), minmax(0, 1fr));
+	}
+
+	.is-equal-height & {
+		align-items: stretch;
+	}
+}
+
+/* ---------- Plan card ---------- */
+
+.wpt-plan {
+	--_bg: var(--wpt-p-card-bg, var(--wpt-card-bg, #fff));
+	--_border: var(--wpt-p-card-border, var(--wpt-card-border, #e2e8f0));
+	--_name: var(--wpt-p-name-color, var(--wpt-name-color, #0f172a));
+	--_desc: var(--wpt-p-desc-color, var(--wpt-desc-color, #64748b));
+	--_price: var(--wpt-p-price-color, var(--wpt-price-color, #0f172a));
+	--_cur: var(--wpt-p-cur-color, var(--wpt-cur-color, var(--_price)));
+	--_period: var(--wpt-p-period-color, var(--wpt-period-color, #64748b));
+	--_note: var(--wpt-p-note-color, var(--wpt-note-color, #64748b));
+	--_feature: var(--wpt-p-feature-color, var(--wpt-feature-color, #334155));
+	--_icon: var(--wpt-p-icon-color, var(--wpt-icon-color, #4f46e5));
+	--_excluded: var(--wpt-p-excluded-color, var(--wpt-excluded-color, #94a3b8));
+	--_bw: var(--wpt-p-card-bw, var(--wpt-card-bw, 1px));
+	--_radius: var(--wpt-card-radius, 20px);
+	--_shadow: var(--wpt-p-card-shadow, var(--wpt-card-shadow, 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06)));
+	--_btn-bg: var(--wpt-p-btn-bg, var(--wpt-btn-bg, #4f46e5));
+	--_btn-color: var(--wpt-p-btn-color, var(--wpt-btn-color, #fff));
+	--_btn-hover-bg: var(--wpt-p-btn-hover-bg, var(--wpt-btn-hover-bg, #4338ca));
+	--_btn-hover-color: var(--wpt-p-btn-hover-color, var(--wpt-btn-hover-color, var(--_btn-color)));
+	--_btn-border: var(--wpt-btn-border, var(--_btn-bg));
+	--_ribbon-bg: var(--wpt-p-ribbon-bg, var(--wpt-ribbon-bg, #4f46e5));
+	--_ribbon-color: var(--wpt-p-ribbon-color, var(--wpt-ribbon-color, #fff));
+	--_scale: var(--wpt-p-scale, 1);
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+	background: var(--_bg);
+	border: var(--_bw) solid var(--_border);
+	border-radius: var(--_radius);
+	box-shadow: var(--_shadow);
+	text-align: var(--_align);
+	transform: scale(var(--_scale));
+	transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+	@include rv(padding, "card-pad", "36px 32px");
+
+	&.is-featured {
+		--_bg: var(--wpt-p-card-bg, var(--wpt-f-card-bg, #0f172a));
+		--_border: var(--wpt-p-card-border, var(--wpt-f-card-border, #0f172a));
+		--_name: var(--wpt-p-name-color, var(--wpt-f-name-color, #fff));
+		--_desc: var(--wpt-p-desc-color, var(--wpt-f-desc-color, #cbd5e1));
+		--_price: var(--wpt-p-price-color, var(--wpt-f-price-color, #fff));
+		--_cur: var(--wpt-p-cur-color, var(--wpt-f-cur-color, var(--_price)));
+		--_period: var(--wpt-p-period-color, var(--wpt-f-period-color, #94a3b8));
+		--_note: var(--wpt-p-note-color, var(--wpt-f-note-color, #94a3b8));
+		--_feature: var(--wpt-p-feature-color, var(--wpt-f-feature-color, #e2e8f0));
+		--_icon: var(--wpt-p-icon-color, var(--wpt-f-icon-color, #a5b4fc));
+		--_excluded: var(--wpt-p-excluded-color, var(--wpt-f-excluded-color, #64748b));
+		--_bw: var(--wpt-p-card-bw, var(--wpt-f-card-bw, var(--wpt-card-bw, 1px)));
+		--_radius: var(--wpt-f-card-radius, var(--wpt-card-radius, 20px));
+		--_shadow: var(--wpt-p-card-shadow, var(--wpt-f-card-shadow, var(--wpt-card-shadow, 0 4px 10px rgba(15, 23, 42, 0.08), 0 18px 40px rgba(15, 23, 42, 0.1))));
+		--_btn-bg: var(--wpt-p-btn-bg, var(--wpt-f-btn-bg, #6366f1));
+		--_btn-color: var(--wpt-p-btn-color, var(--wpt-f-btn-color, #fff));
+		--_btn-hover-bg: var(--wpt-p-btn-hover-bg, var(--wpt-f-btn-hover-bg, #818cf8));
+		--_btn-hover-color: var(--wpt-p-btn-hover-color, var(--wpt-f-btn-hover-color, var(--_btn-color)));
+		--_btn-border: var(--_btn-bg);
+		--_scale: var(--wpt-p-scale, var(--wpt-f-scale, 1.03));
+		z-index: 1;
+	}
+
+	@media (max-width: $bp-tablet) {
+		&.is-featured {
+			--_scale: 1;
+		}
+	}
+}
+
+.wpt-hover-lift .wpt-plan:hover {
+	transform: translateY(-6px) scale(var(--_scale));
+	box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08), 0 24px 48px rgba(15, 23, 42, 0.12);
+}
+
+.wpt-hover-glow .wpt-plan:hover {
+	border-color: var(--_btn-bg);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--_btn-bg) 22%, transparent), 0 18px 40px rgba(15, 23, 42, 0.1);
+}
+
+.wpt-ribbon {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	padding: 6px 14px;
+	border-radius: 999px;
+	white-space: nowrap;
+	background: var(--_ribbon-bg);
+	color: var(--_ribbon-color);
+	@include typo("ribbon", 12px, 700, 1.3, 0.06em, uppercase);
+}
+
+/* Ribbon variants (table setting). Pill is the default above. */
+.wpt-ribbon-corner .wpt-ribbon {
+	position: static;
+	align-self: flex-end;
+	margin: -18px -14px 6px 16px;
+	transform: none;
+}
+
+.wpt-ribbon-bar {
+	.wpt-plan.has-ribbon {
+		margin-top: 36px;
+		border-top-left-radius: 0;
+		border-top-right-radius: 0;
+	}
+
+	.wpt-ribbon {
+		top: calc(-1 * var(--_bw));
+		left: calc(-1 * var(--_bw));
+		right: calc(-1 * var(--_bw));
+		transform: translateY(-100%);
+		padding: 9px 14px;
+		border-radius: var(--_radius) var(--_radius) 0 0;
+		text-align: center;
+	}
+}
+
+.wpt-plan__name {
+	margin: 0;
+	color: var(--_name);
+	@include typo("name", 22px, 700, 1.3);
+}
+
+.wpt-plan__desc {
+	margin: 8px 0 0;
+	color: var(--_desc);
+	@include typo("desc", 15px, 400, 1.6);
+}
+
+/* ---------- Price ---------- */
+
+.wpt-price {
+	margin-top: 24px;
+}
+
+.wpt-price__visual {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: var(--_justify);
+	gap: 0 0.08em;
+	color: var(--_price);
+	@include typo("price", 48px, 800, 1, -0.02em);
+}
+
+.wpt-price__cur {
+	align-self: flex-start;
+	margin-top: 0.12em;
+	font-size: var(--wpt-cur-size, 0.5em);
+	line-height: 1;
+	color: var(--_cur);
+}
+
+.wpt-price__amount {
+	display: inline-block;
+	line-height: 1;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+	transition: opacity 0.16s ease, transform 0.16s ease;
+
+	&.is-swapping {
+		opacity: 0;
+		transform: translateY(0.15em);
+	}
+
+	&.has-reels::before {
+		content: "\200b";
+	}
+}
+
+.wpt-reel {
+	display: inline-block;
+	height: 1em;
+	overflow: hidden;
+	vertical-align: top;
+
+	&.is-digit {
+		width: var(--wpt-digit-w, 1ch);
+		transition: width 0.35s ease var(--wpt-reel-delay, 0ms);
+	}
+
+	&.is-empty {
+		width: 0;
+	}
+}
+
+.wpt-reel__strip {
+	display: block;
+	transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--wpt-reel-delay, 0ms);
+}
+
+.wpt-reel__item {
+	display: block;
+	height: 1em;
+	line-height: 1;
+	text-align: center;
+}
+
+.no-transition .wpt-reel,
+.no-transition .wpt-reel__strip {
+	transition: none !important;
+}
+
+.wpt-price__period {
+	margin-left: 0.3em;
+	color: var(--_period);
+	@include typo("period", 15px, 500, 1.4);
+}
+
+.wpt-price__note {
+	margin: 8px 0 0;
+	color: var(--_note);
+	@include typo("note", 13px, 400, 1.5);
+}
+
+/* ---------- Features ---------- */
+
+.wpt-features {
+	display: grid;
+	margin: 28px 0 0;
+	padding: 0;
+	list-style: none;
+	@include rv(gap, "feat-gap", 12px);
+}
+
+.wpt-feature {
+	display: flex;
+	align-items: flex-start;
+	justify-content: var(--_justify);
+	gap: 10px;
+	margin: 0;
+	color: var(--_feature);
+	text-align: left;
+	@include typo("feat", 15px, 400, 1.5);
+
+	&.is-excluded {
+		color: var(--_excluded);
+	}
+}
+
+.wpt-feature__icon {
+	display: inline-flex;
+	flex: 0 0 1.2em;
+	width: 1.2em;
+	height: 1.2em;
+	margin-top: 0.15em;
+	color: var(--_icon);
+
+	svg {
+		width: 100%;
+		height: 100%;
+	}
+
+	.is-excluded & {
+		color: var(--_excluded);
+	}
+}
+
+/* ---------- Button ---------- */
+
+.wpt-plan__cta {
+	padding-top: 32px;
+
+	.is-equal-height & {
+		margin-top: auto;
+	}
+}
+
+.wpt-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 100%;
+	border: 1.5px solid var(--_btn-border);
+	border-radius: var(--wpt-btn-radius, 12px);
+	background: var(--_btn-bg);
+	color: var(--_btn-color);
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+	@include rv(padding, "btn-pad", "14px 24px");
+	@include typo("btn", 16px, 600, 1.3);
+
+	&:hover,
+	&:focus-visible {
+		background: var(--_btn-hover-bg);
+		border-color: var(--_btn-hover-bg);
+		color: var(--_btn-hover-color);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--_btn-bg);
+		outline-offset: 3px;
+	}
+
+	.wpt-btn-width-full & {
+		display: flex;
+		width: 100%;
+	}
+}
+
+.wpt-btn-outline .wpt-plan:not(.is-featured) .wpt-btn {
+	background: transparent;
+	color: var(--_btn-bg);
+
+	&:hover,
+	&:focus-visible {
+		background: var(--_btn-hover-bg);
+		color: var(--_btn-hover-color);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wpt-table *,
+	.wpt-table *::before,
+	.wpt-table *::after {
+		transition: none !important;
+	}
+
+	.wpt-hover-lift .wpt-plan:hover {
+		transform: scale(var(--_scale));
+	}
+}

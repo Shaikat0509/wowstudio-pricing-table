@@ -1,0 +1,355 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wowstudio/pricing-table",
+	"version": "1.2.2",
+	"title": "Pricing Table",
+	"category": "wowstudio",
+	"icon": "money-alt",
+	"description": "Pricing plans with a monthly/yearly toggle, animated prices and full style controls.",
+	"keywords": [
+		"pricing",
+		"plans",
+		"price",
+		"toggle",
+		"subscription"
+	],
+	"textdomain": "wowstudio-pricing-table",
+	"attributes": {
+		"showToggle": {
+			"type": "boolean",
+			"default": true
+		},
+		"toggleStyle": {
+			"type": "string",
+			"default": "switch"
+		},
+		"monthlyLabel": {
+			"type": "string",
+			"default": "Monthly"
+		},
+		"yearlyLabel": {
+			"type": "string",
+			"default": "Yearly"
+		},
+		"defaultPeriod": {
+			"type": "string",
+			"default": "monthly"
+		},
+		"badgeText": {
+			"type": "string",
+			"default": "Save 20%"
+		},
+		"animation": {
+			"type": "string",
+			"default": "roll"
+		},
+		"currency": {
+			"type": "string",
+			"default": "$"
+		},
+		"currencyPosition": {
+			"type": "string",
+			"default": "before"
+		},
+		"monthlySuffix": {
+			"type": "string",
+			"default": "/month"
+		},
+		"yearlySuffix": {
+			"type": "string",
+			"default": "/year"
+		},
+		"equalHeight": {
+			"type": "boolean",
+			"default": true
+		},
+		"hoverEffect": {
+			"type": "string",
+			"default": "lift"
+		},
+		"featureIcon": {
+			"type": "string",
+			"default": "check"
+		},
+		"buttonStyle": {
+			"type": "string",
+			"default": "solid"
+		},
+		"buttonWidth": {
+			"type": "string",
+			"default": "full"
+		},
+		"previewPeriod": {
+			"type": "string",
+			"default": "monthly"
+		},
+		"columns": {
+			"type": "object"
+		},
+		"gap": {
+			"type": "object"
+		},
+		"contentAlign": {
+			"type": "object"
+		},
+		"toggleAlign": {
+			"type": "object"
+		},
+		"toggleSpacing": {
+			"type": "object"
+		},
+		"toggleTypo": {
+			"type": "object"
+		},
+		"toggleColor": {
+			"type": "string"
+		},
+		"toggleActiveColor": {
+			"type": "string"
+		},
+		"trackColor": {
+			"type": "string"
+		},
+		"trackActiveColor": {
+			"type": "string"
+		},
+		"thumbColor": {
+			"type": "string"
+		},
+		"segmentBg": {
+			"type": "string"
+		},
+		"badgeTypo": {
+			"type": "object"
+		},
+		"badgeBg": {
+			"type": "string"
+		},
+		"badgeColor": {
+			"type": "string"
+		},
+		"cardBg": {
+			"type": "string"
+		},
+		"cardBorderColor": {
+			"type": "string"
+		},
+		"cardBorderWidth": {
+			"type": "string"
+		},
+		"cardRadius": {
+			"type": "string"
+		},
+		"cardPadding": {
+			"type": "object"
+		},
+		"cardShadow": {
+			"type": "string"
+		},
+		"nameTypo": {
+			"type": "object"
+		},
+		"nameColor": {
+			"type": "string"
+		},
+		"descTypo": {
+			"type": "object"
+		},
+		"descColor": {
+			"type": "string"
+		},
+		"priceTypo": {
+			"type": "object"
+		},
+		"priceColor": {
+			"type": "string"
+		},
+		"currencySize": {
+			"type": "string"
+		},
+		"currencyColor": {
+			"type": "string"
+		},
+		"periodTypo": {
+			"type": "object"
+		},
+		"periodColor": {
+			"type": "string"
+		},
+		"noteTypo": {
+			"type": "object"
+		},
+		"noteColor": {
+			"type": "string"
+		},
+		"featureTypo": {
+			"type": "object"
+		},
+		"featureColor": {
+			"type": "string"
+		},
+		"iconColor": {
+			"type": "string"
+		},
+		"excludedColor": {
+			"type": "string"
+		},
+		"featureGap": {
+			"type": "object"
+		},
+		"buttonTypo": {
+			"type": "object"
+		},
+		"buttonBg": {
+			"type": "string"
+		},
+		"buttonColor": {
+			"type": "string"
+		},
+		"buttonHoverBg": {
+			"type": "string"
+		},
+		"buttonHoverColor": {
+			"type": "string"
+		},
+		"buttonBorderColor": {
+			"type": "string"
+		},
+		"buttonRadius": {
+			"type": "string"
+		},
+		"buttonPadding": {
+			"type": "object"
+		},
+		"ribbonTypo": {
+			"type": "object"
+		},
+		"ribbonBg": {
+			"type": "string"
+		},
+		"ribbonColor": {
+			"type": "string"
+		},
+		"featuredBg": {
+			"type": "string"
+		},
+		"featuredBorderColor": {
+			"type": "string"
+		},
+		"featuredHeadingColor": {
+			"type": "string"
+		},
+		"featuredTextColor": {
+			"type": "string"
+		},
+		"featuredIconColor": {
+			"type": "string"
+		},
+		"featuredButtonBg": {
+			"type": "string"
+		},
+		"featuredButtonColor": {
+			"type": "string"
+		},
+		"featuredButtonHoverBg": {
+			"type": "string"
+		},
+		"featuredButtonHoverColor": {
+			"type": "string"
+		},
+		"featuredScale": {
+			"type": "string"
+		},
+		"featuredBorderWidth": {
+			"type": "string",
+			"default": ""
+		},
+		"featuredRadius": {
+			"type": "string",
+			"default": ""
+		},
+		"featuredShadow": {
+			"type": "string",
+			"default": ""
+		},
+		"featuredExcludedColor": {
+			"type": "string",
+			"default": ""
+		},
+		"ribbonStyle": {
+			"type": "string",
+			"default": "pill",
+			"enum": [
+				"pill",
+				"corner",
+				"bar"
+			]
+		}
+	},
+	"providesContext": {
+		"wowstudio/previewPeriod": "previewPeriod",
+		"wowstudio/defaultPeriod": "defaultPeriod",
+		"wowstudio/showToggle": "showToggle",
+		"wowstudio/currency": "currency",
+		"wowstudio/currencyPosition": "currencyPosition",
+		"wowstudio/monthlySuffix": "monthlySuffix",
+		"wowstudio/yearlySuffix": "yearlySuffix",
+		"wowstudio/animation": "animation",
+		"wowstudio/featureIcon": "featureIcon",
+		"wowstudio/ribbonStyle": "ribbonStyle"
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"interactivity": true,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": false,
+			"gradients": true
+		}
+	},
+	"example": {
+		"attributes": {},
+		"innerBlocks": [
+			{
+				"name": "wowstudio/pricing-plan",
+				"attributes": {
+					"name": "Starter",
+					"monthlyPrice": "19",
+					"yearlyPrice": "182"
+				}
+			},
+			{
+				"name": "wowstudio/pricing-plan",
+				"attributes": {
+					"name": "Pro",
+					"monthlyPrice": "49",
+					"yearlyPrice": "470",
+					"featured": true
+				}
+			},
+			{
+				"name": "wowstudio/pricing-plan",
+				"attributes": {
+					"name": "Agency",
+					"monthlyPrice": "99",
+					"yearlyPrice": "950"
+				}
+			}
+		]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
